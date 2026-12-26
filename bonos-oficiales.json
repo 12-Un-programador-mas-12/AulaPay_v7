@@ -1,0 +1,16 @@
+{
+  "cestaticketUSD": 40,
+  "aguinaldoDays": 30,
+  "news": [
+    {
+      "title": "Ejemplo: Actualización de Bono",
+      "date": "26/12/2026",
+      "desc": "Edita este archivo bonos-oficiales.json en GitHub Pages o Firebase para que todos los usuarios de AulaPay reciban el nuevo monto en USD y las noticias del MPPE automáticamente."
+    },
+    {
+      "title": "Aguinaldos / Utilidades LOTTT",
+      "date": "Dic 2026",
+      "desc": "Mínimo legal de 30 días de salario (Arts. 131 y 132 LOTTT)."
+    }
+  ]
+}

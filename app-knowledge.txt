@@ -1,0 +1,155 @@
+AULAPAY V6 - CONOCIMIENTO TECNICO Y FUNCIONAL
+==============================================
+Persistencia: localStorage bajo clave 'aulapay_v2_state'.
+Service Worker: sw.js con cache 'aulapay-pwa-v6'.
+Tasa BCV: sincronizada via https://ve.dolarapi.com/v1/dolares/oficial con respaldo manual.
+Pestanas principales: Nomina por Dia (payroll), Bonos LOTTT & Noticias (bonos), Liquidacion (liquidacion), Importar Excel IA (import), Roles y Tarifas (config).
+Funciones clave: safeIcons, hideSplash, updateLiveHeaderDate, syncBCVRate, syncRemoteConfig, loadState, saveState, getPeriodsForCycle, getActiveQuincena, setCycleMode, updateCycleButtons, stepPeriod, getRecord, getRoleById, sumItems, calcPayroll, formatBSV, formatUSD, showToast, switchTab, renderQuincenaSelect, switchQuincena, openNewQuincenaModal, closeNewQuincenaModal, createNewQuincena, renderRoleFilterChips, setRoleFilter, setStatusFilter, renderPayroll, updateKPIs, togglePaid, getSeniority, calcLegalBonuses, setBonosView, updateBonosConfig, renderBonosTab, sendBonusToPayroll, exportBonosToExcel, openAdjustModal, closeAdjustModal, renderAdjustmentLists, removeAdjustmentItem, refreshAdjustModal, updateAdjQuickField, addAdjustmentItem, renderRolesConfig, saveRole, editRole, resetRoleForm, openEmployeeModal, closeEmployeeModal, autoFillRateByRole, saveEmployeeForm, renderConfigStaffList, toggleAIChat, askAIQuick, handleAIChatSubmit, appendChatMsg, normAI, findEmployeeInQuery, answerPayrollAI, normalizeText, formatGluedName, hhmmToHours, parseAttendanceRatio, extractMatrixFromHtmlTable, readExcelFile, parseBiometricSummaryMatrix, renderBiometricPreviewTable, closeBiometricConfirmModal, applyBiometricSummaryImport, setupDropzone, handleFileSelect, analyzeWithAIAndShowMapping, toggleImportMode, processSmartBiometricImport, resetImportPanel, simulateSmartBiometricImport, downloadTemplateExcel, openReceipt, closeReceiptModal, exportPayrollToExcel, computeTenureDays, populateLiqSelect, onLiqEmployeeChange, resetLiqDefaults, calcLiquidacionData, renderLiquidacion, sendLiquidacionToPayroll, printLiquidacionReceipt, exportLiquidacionToExcel
+
+EXTRACTO DE LOGICA PRINCIPAL (JS):
+
+--- calcPayroll ---
+function calcPayroll(emp) {
+            const rec = getRecord(emp.id);
+            const rateDay = Number(emp.rateDayBSV) || Number(getRoleById(emp.roleId).rateDayBSV) || 0;
+            const daysWorked = Number(rec.daysWorked) || 0;
+            const baseBSV = daysWorked * rateDay;
+            const absDedBSV = state.deductAbsences ? (Number(rec.absences) || 0) * rateDay : 0;
+            const expectedMin = (Number(emp.expectedHours) || 8) * 60;
+            const totalMin = (Number(rec.tardeMin) || 0) + (Number(rec.tempranaMin) || 0);
+            const minDedBSV = state.deductLateAndEarlyMinutes ? (totalMin / expectedMin) * rateDay : 0;
+            const autoDedBSV = absDedBSV + minDedBSV;
+            const bonusBSV = sumItems(rec.bonuses);
+            const advanceBSV = sumItems(rec.advances);
+            const manualDedBSV = sumItems(rec.deductions);
+            const netBSV = Math.max(0, baseBSV - autoDedBSV + bonusBSV - advanceBSV - manualDedBSV);
+            return { baseBSV, autoDedBSV, bonusBSV, advanceBSV, manualDedBSV, netBSV, netUSD: netBSV / (state.exchangeRate || 1) };
+        }
+
+--- calcLegalBonuses ---
+function calcLegalBonuses(emp) {
+            const rateDay = Number(emp.rateDayBSV) || Number(getRoleById(emp.roleId).rateDayBSV) || 0;
+            const sen = getSeniority(emp.hireDate, state.bonosYear);
+            const agDaysCfg = Math.min(120, Math.max(30, Number(state.aguinaldoDays) || 30));
+            const aguinaldoDaysEff = Math.round((agDaysCfg * (sen.monthsThisYear / 12)) * 10) / 10;
+            const aguinaldoBSV = rateDay * aguinaldoDaysEff;
+            const vacDays = sen.years >= 1 ? Math.min(30, 15 + Math.max(0, sen.years - 1)) : 0;
+            const vacacionalBSV = rateDay * vacDays;
+            const cestaticketUSD = Number(state.cestaticketUSD) || 0;
+            const cestaticketBSV = cestaticketUSD * (Number(state.exchangeRate) || 1);
+            const alicuotaAg = rateDay * (agDaysCfg / 360);
+            const alicuotaVac = rateDay * ((Math.min(30, 15 + Math.max(0, sen.years - 1))) / 360);
+            const integralDayBSV = rateDay + alicuotaAg + alicuotaVac;
+            const prestacionesTrimBSV = integralDayBSV * 15;
+            return { sen, aguinaldoDaysEff, aguinaldoBSV, vacDays, vacacionalBSV, cestaticketUSD, cestaticketBSV, integralDayBSV, prestacionesTrimBSV };
+        }
+
+--- calcLiquidacionData ---
+function calcLiquidacionData() {
+            const sel = document.getElementById('liq-emp-select');
+            const emp = state.employees.find(e => e.id === sel?.value) || state.employees[0];
+            if (!emp) return null;
+            const rateDay = Number(emp.rateDayBSV) || Number(getRoleById(emp.roleId).rateDayBSV) || 0;
+            const hireStr = document.getElementById('liq-hire-date')?.value || emp.hireDate || '';
+            const exitStr = document.getElementById('liq-exit-date')?.value || new Date().toISOString().slice(0, 10);
+            const reason = document.getElementById('liq-reason')?.value || 'renuncia';
+            const tenure = computeTenureDays(hireStr, exitStr);
+
+            const pendingDays = Math.max(0, parseFloat(document.getElementById('liq-pending-days')?.value) || 0);
+            const prestDays = Math.max(0, parseFloat(document.getElementById('liq-prest-days')?.value) || 0);
+            const interestPct = Math.max(0, parseFloat(document.getElementById('liq-interest-pct')?.value) || 0);
+            const vacDays = Math.max(0, parseFloat(document.getElementById('liq-vac-days')?.value) || 0);
+            const utilDays = Math.max(0, parseFloat(document.getElementById('liq-util-days')?.value) || 0);
+            const dedBSV = Math.max(0, parseFloat(document.getElementById('liq-deduction-bsv')?.value) || 0);
+
+            const b = calcLegalBonuses(emp);
+            const integralDay = b.integralDayBSV || rateDay;
+            const pendingBSV = pendingDays * rateDay;
+            const prestBSV = prestDays * integralDay;
+            const interestBSV = prestBSV * (interestPct / 100);
+            const vacBSV = vacDays * rateDay;
+            const utilBSV = utilDays * rateDay;
+            const subtotalBeforeIndem = pendingBSV + prestBSV + 
+
+--- syncBCVRate ---
+async function syncBCVRate(showNotif = false) {
+            const dot = document.getElementById('bcv-status-dot');
+            const lbl = document.getElementById('bcv-last-sync');
+            const btn = document.getElementById('bcv-sync-btn');
+            if (btn) btn.classList.add('animate-spin');
+            try {
+                const res = await fetch('https://ve.dolarapi.com/v1/dolares/oficial', { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                const rate = Number(data.promedio || data.price || 0);
+                if (rate > 0) {
+                    state.exchangeRate = Math.round(rate * 100) / 100;
+                    const nowStr = new Date().toLocaleString('es-VE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+                    state.bcvLastSync = `BCV: ${nowStr}`;
+                    const rateInp = document.getElementById('global-rate-input');
+                    if (rateInp) rateInp.value = state.exchangeRate.toFixed(2);
+                    if (dot) dot.className = 'pulse-dot bg-emerald-500';
+                    if (lbl) lbl.textContent = state.bcvLastSync;
+                    saveState();
+                    renderPayroll();
+                    renderBonosTab();
+                    if (showNotif) showToast(`Tasa BCV actualizada: ${state.exchangeRate.toFixed(2)} Bs/$`);
+                } else {
+                    throw new Error('Valor inválido');
+                }
+            } catch (err) {
+                if (dot) dot.className = 'pulse-dot bg-amber-400';
+                if (lbl) lbl.textContent = state.bcvLastSync || 'Modo manual (sin red)';
+                if (showNotif) showToast('No se pudo conectar al BCV. Puedes e
+
+--- syncRemoteConfig ---
+async function syncRemoteConfig(showNotif = false) {
+            const url = (state.remoteConfigUrl || '').trim();
+            if (!url) {
+                if (showNotif) showToast('Pega primero la URL de tu archivo JSON oficial', 'info');
+                return;
+            }
+            try {
+                const res = await fetch(url, { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const cfg = await res.json();
+                if (typeof cfg.cestaticketUSD === 'number') state.cestaticketUSD = cfg.cestaticketUSD;
+                if (typeof cfg.aguinaldoDays === 'number') state.aguinaldoDays = cfg.aguinaldoDays;
+                if (typeof cfg.exchangeRate === 'number' && cfg.exchangeRate > 0) state.exchangeRate = cfg.exchangeRate;
+                if (Array.isArray(cfg.news) && cfg.news.length) state.mppeNews = cfg.news;
+                saveState();
+                const rateInp = document.getElementById('global-rate-input');
+                if (rateInp) rateInp.value = Number(state.exchangeRate).toFixed(2);
+                renderPayroll();
+                renderBonosTab();
+                if (showNotif) showToast('Bonos y noticias sincronizados en vivo');
+            } catch (err) {
+                if (showNotif) showToast('No se pudo leer el JSON remoto. Revisa la URL.', 'error');
+            }
+        }
+
+--- answerPayrollAI ---
+function answerPayrollAI(query) {
+            const nq = normAI(query);
+            const aq = getActiveQuincena();
+            if (/^(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|klk|que tal)\b/.test(nq)) {
+                return `¡Hola! 👋 Soy AulaBot IA. Tasa actual: ${state.exchangeRate} Bs/$. Estoy viendo "${aq.name}".`;
+            }
+            let emp = findEmployeeInQuery(nq);
+            if (!emp && /\b(el|ella|su|le|ese|esa)\b/.test(nq) && chatLastEmpId) emp = state.employees.find(e => e.id === chatLastEmpId) || null;
+            if (emp) chatLastEmpId = emp.id;
+
+            if (/(aguinaldo|utilidad|navidad)/.test(nq)) {
+                if (emp) { const b = calcLegalBonuses(emp); return `🎄 Aguinaldo de ${emp.name}: ${formatBSV(b.aguinaldoBSV)} (${b.aguinaldoDaysEff} días).`; }
+                const totAg = state.employees.reduce((s, e) => s + calcLegalBonuses(e).aguinaldoBSV, 0);
+                return `🎄 Total Aguinaldos (${state.bonosYear}): ${formatBSV(totAg)} (Tope legal: 15 de diciembre).`;
+            }
+            if (/(vacacion|bono vacacional)/.test(nq)) {
+                if (emp) { const b = calcLegalBonuses(emp); return `🏖️ Bono Vacacional de ${emp.name}: ${formatBSV(b.vacacionalBSV)} (${b.vacDays} días).`; }
+                const totVac = state.employees.reduce((s, e) => s + calcLegalBonuses(e).vacacionalBSV, 0);
+                return `🏖️ Total Bono Vacacional: ${formatBSV(totVac)} (Art. 192 LOTTT: 15 días + 1 por año).`;
+            }
+            if (/(quien|cual).*(mas|mayor).*(falta|ausenc)/.test(nq) || nq.includes('mas faltas')) {
+                const sorted = [...state.employees].sort((a, b) => (getRecord(b.id).absences || 0) - (getRecord(a.id).absences || 0));
+                const top = sorted[0];
+                return top ? `🚨
