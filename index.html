@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AulaPay v6 | Nómina, BCV, Bonos LOTTT & Liquidación</title>
+    <title>AulaPay v6 | Nómina en USD, BCV, Bonos LOTTT & Liquidación</title>
 
     <meta name="theme-color" content="#312E81">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -161,17 +161,17 @@
                     <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-200">Total <span id="kpi-cycle-label">Quincena</span></span>
                     <i data-lucide="wallet" class="w-4 h-4 text-emerald-300"></i>
                 </div>
-                <div id="kpi-total-bsv" class="text-2xl font-black">Bs. 0,00</div>
-                <div id="kpi-total-usd" class="text-xs text-indigo-200 mt-0.5">Ref: $0.00</div>
+                <div id="kpi-total-usd" class="text-2xl font-black">$0.00</div>
+                <div id="kpi-total-bsv" class="text-xs text-indigo-200 mt-0.5">Bs. 0,00</div>
             </div>
             <div class="card-modern p-5 border-emerald-200/80">
                 <div class="flex items-center justify-between mb-1">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Pagado</span>
                     <i data-lucide="badge-check" class="w-4 h-4 text-emerald-600"></i>
                 </div>
-                <div id="kpi-paid-bsv" class="text-2xl font-black text-emerald-700">Bs. 0,00</div>
+                <div id="kpi-paid-usd" class="text-2xl font-black text-emerald-700">$0.00</div>
                 <div class="flex justify-between text-xs text-slate-500 mt-0.5">
-                    <span id="kpi-paid-usd">Ref: $0.00</span>
+                    <span id="kpi-paid-bsv">Bs. 0,00</span>
                     <span id="kpi-paid-count" class="font-bold text-emerald-700">0 pers.</span>
                 </div>
             </div>
@@ -180,9 +180,9 @@
                     <span class="text-[11px] font-bold uppercase tracking-wider text-rose-700">Por Pagar</span>
                     <i data-lucide="clock-alert" class="w-4 h-4 text-rose-600"></i>
                 </div>
-                <div id="kpi-pending-bsv" class="text-2xl font-black text-rose-600">Bs. 0,00</div>
+                <div id="kpi-pending-usd" class="text-2xl font-black text-rose-600">$0.00</div>
                 <div class="flex justify-between text-xs text-slate-500 mt-0.5">
-                    <span id="kpi-pending-usd">Ref: $0.00</span>
+                    <span id="kpi-pending-bsv">Bs. 0,00</span>
                     <span id="kpi-pending-count" class="font-bold text-rose-700">0 pers.</span>
                 </div>
             </div>
@@ -254,9 +254,9 @@
                         <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
                             <th class="py-3.5 px-4">Docente / Cargo</th>
                             <th class="py-3.5 px-3 text-center">Días Trab.</th>
-                            <th class="py-3.5 px-3 text-right">Tarifa / Día</th>
+                            <th class="py-3.5 px-3 text-right">Tarifa / Día (USD)</th>
                             <th class="py-3.5 px-3 text-center">Faltas / Tardes / Temp.</th>
-                            <th class="py-3.5 px-3 text-right bg-indigo-50/50 text-indigo-900">Neto a Pagar</th>
+                            <th class="py-3.5 px-3 text-right bg-indigo-50/50 text-indigo-900">Neto a Pagar (USD)</th>
                             <th class="py-3.5 px-3 text-center">Estado</th>
                             <th class="py-3.5 px-3 text-center">Acciones</th>
                         </tr>
@@ -479,7 +479,7 @@
         <!-- TAB 4: ROLES Y TARIFAS -->
         <section id="tab-config" class="hidden space-y-5 animate-fade-up">
             <div class="card-modern p-6 space-y-4">
-                <h2 class="text-lg font-extrabold text-slate-900">Roles y Tarifa por Día (BSV)</h2>
+                <h2 class="text-lg font-extrabold text-slate-900">Roles y Tarifa por Día (USD • Subtipo Bs.)</h2>
                 <form id="role-form" onsubmit="saveRole(event)" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
                     <input type="hidden" id="role-edit-id">
                     <div class="sm:col-span-4">
@@ -487,8 +487,8 @@
                         <input id="role-name-input" type="text" required placeholder="Ej: Docente, Coordinador..." class="w-full bg-white border rounded-xl px-3 py-2 text-sm">
                     </div>
                     <div class="sm:col-span-3">
-                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Tarifa por Día (BSV)</label>
-                        <input id="role-rate-input" type="number" step="0.01" min="0" required placeholder="Ej: 1800" class="w-full bg-white border rounded-xl px-3 py-2 text-sm font-bold">
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Tarifa por Día (USD)</label>
+                        <input id="role-rate-input" type="number" step="0.01" min="0" required placeholder="Ej: 30" class="w-full bg-white border rounded-xl px-3 py-2 text-sm font-bold">
                     </div>
                     <div class="sm:col-span-2">
                         <label class="block text-[11px] font-bold text-slate-700 mb-1">Color</label>
@@ -598,7 +598,7 @@
                                 <input id="liq-util-days" type="number" step="0.5" min="0" onchange="renderLiquidacion()" class="w-full bg-white border rounded-xl px-3 py-1.5 text-sm font-black text-emerald-700">
                             </div>
                             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
-                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Deducciones / Préstamos (Bs)</label>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Deducciones / Préstamos (USD)</label>
                                 <input id="liq-deduction-bsv" type="number" step="0.01" min="0" onchange="renderLiquidacion()" class="w-full bg-white border rounded-xl px-3 py-1.5 text-sm font-black text-rose-700">
                             </div>
                         </div>
@@ -755,17 +755,17 @@
                     </div>
                 </div>
                 <form onsubmit="addAdjustmentItem(event, 'bonuses')" class="flex gap-2">
-                    <input id="input-bonuses-amount" type="number" step="0.01" min="0.01" required placeholder="Bono BSV" class="w-28 border rounded-xl px-3 py-2 text-xs font-bold">
+                    <input id="input-bonuses-amount" type="number" step="0.01" min="0.01" required placeholder="Bono USD" class="w-28 border rounded-xl px-3 py-2 text-xs font-bold">
                     <input id="input-bonuses-note" type="text" placeholder="Concepto bono" class="flex-1 border rounded-xl px-3 py-2 text-xs">
                     <button class="bg-emerald-600 text-white text-xs font-bold px-3 rounded-xl">+ Bono</button>
                 </form>
                 <form onsubmit="addAdjustmentItem(event, 'advances')" class="flex gap-2">
-                    <input id="input-advances-amount" type="number" step="0.01" min="0.01" required placeholder="Adelanto BSV" class="w-28 border rounded-xl px-3 py-2 text-xs font-bold">
+                    <input id="input-advances-amount" type="number" step="0.01" min="0.01" required placeholder="Adel. USD" class="w-28 border rounded-xl px-3 py-2 text-xs font-bold">
                     <input id="input-advances-note" type="text" placeholder="Nota adelanto" class="flex-1 border rounded-xl px-3 py-2 text-xs">
                     <button class="bg-amber-600 text-white text-xs font-bold px-3 rounded-xl">- Adel.</button>
                 </form>
                 <form onsubmit="addAdjustmentItem(event, 'deductions')" class="flex gap-2">
-                    <input id="input-deductions-amount" type="number" step="0.01" min="0.01" required placeholder="Desc. BSV" class="w-28 border rounded-xl px-3 py-2 text-xs font-bold">
+                    <input id="input-deductions-amount" type="number" step="0.01" min="0.01" required placeholder="Desc. USD" class="w-28 border rounded-xl px-3 py-2 text-xs font-bold">
                     <input id="input-deductions-note" type="text" placeholder="Motivo descuento" class="flex-1 border rounded-xl px-3 py-2 text-xs">
                     <button class="bg-rose-600 text-white text-xs font-bold px-3 rounded-xl">- Desc.</button>
                 </form>
@@ -807,7 +807,7 @@
                         <select id="emp-role" onchange="autoFillRateByRole()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"></select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Tarifa por Día (BSV)</label>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tarifa por Día (USD)</label>
                         <input id="emp-rate-val" type="number" step="0.01" min="0" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold focus:ring-2 focus:ring-indigo-500 focus:outline-none">
                     </div>
                     <div>
@@ -955,7 +955,8 @@
     <div id="toast-container" class="fixed bottom-20 md:bottom-5 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <script>
-        const STORAGE_KEY = 'aulapay_v2_state';
+        const STORAGE_KEY = 'aulapay_v6_usd_state';
+        const LEGACY_STORAGE_KEY = 'aulapay_v2_state';
         const COLOR_STYLES = {
             indigo: 'bg-indigo-100 text-indigo-700 border-indigo-200',
             emerald: 'bg-emerald-100 text-emerald-700 border-emerald-200',
@@ -966,26 +967,26 @@
         };
 
         const DEFAULT_ROLES = [
-            { id: 'r-doc', name: 'Docente', rateDayBSV: 1800, color: 'indigo' },
-            { id: 'r-dir', name: 'Directivo', rateDayBSV: 2600, color: 'violet' },
-            { id: 'r-admin', name: 'Administración', rateDayBSV: 1500, color: 'sky' },
-            { id: 'r-obrer', name: 'Obrero', rateDayBSV: 1200, color: 'emerald' },
-            { id: 'r-port', name: 'Portero', rateDayBSV: 1150, color: 'rose' }
+            { id: 'r-doc', name: 'Docente', rateDayUSD: 30, rateDayBSV: 1800, color: 'indigo' },
+            { id: 'r-dir', name: 'Directivo', rateDayUSD: 43.33, rateDayBSV: 2600, color: 'violet' },
+            { id: 'r-admin', name: 'Administración', rateDayUSD: 25, rateDayBSV: 1500, color: 'sky' },
+            { id: 'r-obrer', name: 'Obrero', rateDayUSD: 20, rateDayBSV: 1200, color: 'emerald' },
+            { id: 'r-port', name: 'Portero', rateDayUSD: 19.17, rateDayBSV: 1150, color: 'rose' }
         ];
 
         const DEFAULT_EMPLOYEES = [
-            { id: 'e1', huelleroId: '1', name: 'Daniel Romero', roleId: 'r-dir', rateDayBSV: 2600, expectedHours: 8, hireDate: '2022-09-15' },
-            { id: 'e2', huelleroId: '2', name: 'Ana Morales', roleId: 'r-doc', rateDayBSV: 1800, expectedHours: 8, hireDate: '2023-10-01' },
-            { id: 'e3', huelleroId: '3', name: 'Elena Rojas', roleId: 'r-admin', rateDayBSV: 1500, expectedHours: 8, hireDate: '2024-09-16' },
-            { id: 'e4', huelleroId: '4', name: 'Pedro Castillo', roleId: 'r-obrer', rateDayBSV: 1200, expectedHours: 8, hireDate: '2026-03-02' }
+            { id: 'e1', huelleroId: '1', name: 'Daniel Romero', roleId: 'r-dir', rateDayUSD: 43.33, rateDayBSV: 2600, expectedHours: 8, hireDate: '2022-09-15' },
+            { id: 'e2', huelleroId: '2', name: 'Ana Morales', roleId: 'r-doc', rateDayUSD: 30, rateDayBSV: 1800, expectedHours: 8, hireDate: '2023-10-01' },
+            { id: 'e3', huelleroId: '3', name: 'Elena Rojas', roleId: 'r-admin', rateDayUSD: 25, rateDayBSV: 1500, expectedHours: 8, hireDate: '2024-09-16' },
+            { id: 'e4', huelleroId: '4', name: 'Pedro Castillo', roleId: 'r-obrer', rateDayUSD: 20, rateDayBSV: 1200, expectedHours: 8, hireDate: '2026-03-02' }
         ];
 
         const DEFAULT_PERIODS = [
             {
                 id: 'q-1', cycle: 'quincena', name: '1ra Quincena Diciembre 2026',
                 records: {
-                    'e1': { daysWorked: 11, hours: 88, absences: 0, tardeVeces: 0, tardeMin: 0, tempranaVeces: 0, tempranaMin: 0, earlyHours: 0, bonuses: [{ id: 'b1', amount: 1500, note: 'Puntualidad' }], advances: [], deductions: [], paid: true },
-                    'e2': { daysWorked: 10, hours: 80, absences: 1, tardeVeces: 2, tardeMin: 25, tempranaVeces: 1, tempranaMin: 40, earlyHours: 0.67, bonuses: [], advances: [{ id: 'a1', amount: 1200, note: 'Adelanto' }], deductions: [], paid: false },
+                    'e1': { daysWorked: 11, hours: 88, absences: 0, tardeVeces: 0, tardeMin: 0, tempranaVeces: 0, tempranaMin: 0, earlyHours: 0, bonuses: [{ id: 'b1', amount: 25, note: 'Puntualidad' }], advances: [], deductions: [], paid: true },
+                    'e2': { daysWorked: 10, hours: 80, absences: 1, tardeVeces: 2, tardeMin: 25, tempranaVeces: 1, tempranaMin: 40, earlyHours: 0.67, bonuses: [], advances: [{ id: 'a1', amount: 20, note: 'Adelanto' }], deductions: [], paid: false },
                     'e3': { daysWorked: 11, hours: 88, absences: 0, tardeVeces: 1, tardeMin: 10, tempranaVeces: 0, tempranaMin: 0, earlyHours: 0, bonuses: [], advances: [], deductions: [], paid: true },
                     'e4': { daysWorked: 10, hours: 80, absences: 1, tardeVeces: 0, tardeMin: 0, tempranaVeces: 2, tempranaMin: 60, earlyHours: 1, bonuses: [], advances: [], deductions: [], paid: false }
                 }
@@ -1113,14 +1114,53 @@
             }
         }
 
+        function ensureUSDModel() {
+            const rate = Number(state.exchangeRate) > 0 ? Number(state.exchangeRate) : 60;
+            state.roles.forEach(r => {
+                if (typeof r.rateDayUSD !== 'number' || isNaN(r.rateDayUSD)) {
+                    const legacyBSV = Number(r.rateDayBSV) || 0;
+                    r.rateDayUSD = legacyBSV > 0 ? Math.round((legacyBSV / rate) * 100) / 100 : 25;
+                }
+                r.rateDayBSV = Math.round(r.rateDayUSD * rate * 100) / 100;
+            });
+            state.employees.forEach(e => {
+                if (typeof e.rateDayUSD !== 'number' || isNaN(e.rateDayUSD)) {
+                    const legacyBSV = Number(e.rateDayBSV) || 0;
+                    const role = getRoleById(e.roleId);
+                    e.rateDayUSD = legacyBSV > 0 ? Math.round((legacyBSV / rate) * 100) / 100 : (Number(role.rateDayUSD) || 25);
+                }
+                e.rateDayBSV = Math.round(e.rateDayUSD * rate * 100) / 100;
+            });
+        }
         function loadState() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
+                let raw = localStorage.getItem(STORAGE_KEY);
+                let migratedFromLegacy = false;
+                if (!raw && typeof LEGACY_STORAGE_KEY !== 'undefined') {
+                    raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+                    migratedFromLegacy = !!raw;
+                }
                 if (raw) state = { ...state, ...JSON.parse(raw) };
                 if (!Array.isArray(state.roles) || !state.roles.length) state.roles = JSON.parse(JSON.stringify(DEFAULT_ROLES));
                 if (!Array.isArray(state.employees) || !state.employees.length) state.employees = JSON.parse(JSON.stringify(DEFAULT_EMPLOYEES));
                 if (!Array.isArray(state.quincenas) || !state.quincenas.length) state.quincenas = JSON.parse(JSON.stringify(DEFAULT_PERIODS));
                 if (!Array.isArray(state.mppeNews) || !state.mppeNews.length) state.mppeNews = JSON.parse(JSON.stringify(DEFAULT_NEWS));
+                if (migratedFromLegacy) {
+                    const rate = Number(state.exchangeRate) > 0 ? Number(state.exchangeRate) : 60;
+                    state.roles.forEach(r => { r.rateDayUSD = Math.round(((Number(r.rateDayBSV) || 0) / rate) * 100) / 100; });
+                    state.employees.forEach(e => { e.rateDayUSD = Math.round(((Number(e.rateDayBSV) || 0) / rate) * 100) / 100; });
+                    state.quincenas.forEach(q => {
+                        Object.values(q.records || {}).forEach(rec => {
+                            ['bonuses', 'advances', 'deductions'].forEach(k => {
+                                (rec[k] || []).forEach(it => {
+                                    const v = Number(it.amount) || 0;
+                                    if (v > 200) it.amount = Math.round((v / rate) * 100) / 100;
+                                });
+                            });
+                        });
+                    });
+                }
+                ensureUSDModel();
                 saveState();
             } catch (e) {
                 state.roles = JSON.parse(JSON.stringify(DEFAULT_ROLES));
@@ -1181,21 +1221,39 @@
         function getRoleById(id) { return state.roles.find(r => r.id === id) || { name: 'Docente', rateDayBSV: 1500, color: 'indigo' }; }
         function sumItems(arr) { return (arr || []).reduce((a, b) => a + (Number(b.amount) || 0), 0); }
 
+        function getRateDayUSD(emp) {
+            const rate = Number(state.exchangeRate) > 0 ? Number(state.exchangeRate) : 60;
+            if (typeof emp.rateDayUSD === 'number' && !isNaN(emp.rateDayUSD)) return emp.rateDayUSD;
+            if (Number(emp.rateDayBSV) > 0) return Number(emp.rateDayBSV) / rate;
+            const role = getRoleById(emp.roleId);
+            if (typeof role.rateDayUSD === 'number' && !isNaN(role.rateDayUSD)) return role.rateDayUSD;
+            return (Number(role.rateDayBSV) || 0) / rate;
+        }
         function calcPayroll(emp) {
             const rec = getRecord(emp.id);
-            const rateDay = Number(emp.rateDayBSV) || Number(getRoleById(emp.roleId).rateDayBSV) || 0;
+            const rate = Number(state.exchangeRate) > 0 ? Number(state.exchangeRate) : 1;
+            const rateDayUSD = getRateDayUSD(emp);
             const daysWorked = Number(rec.daysWorked) || 0;
-            const baseBSV = daysWorked * rateDay;
-            const absDedBSV = state.deductAbsences ? (Number(rec.absences) || 0) * rateDay : 0;
+            const baseUSD = daysWorked * rateDayUSD;
+            const absDedUSD = state.deductAbsences ? (Number(rec.absences) || 0) * rateDayUSD : 0;
             const expectedMin = (Number(emp.expectedHours) || 8) * 60;
             const totalMin = (Number(rec.tardeMin) || 0) + (Number(rec.tempranaMin) || 0);
-            const minDedBSV = state.deductLateAndEarlyMinutes ? (totalMin / expectedMin) * rateDay : 0;
-            const autoDedBSV = absDedBSV + minDedBSV;
-            const bonusBSV = sumItems(rec.bonuses);
-            const advanceBSV = sumItems(rec.advances);
-            const manualDedBSV = sumItems(rec.deductions);
-            const netBSV = Math.max(0, baseBSV - autoDedBSV + bonusBSV - advanceBSV - manualDedBSV);
-            return { baseBSV, autoDedBSV, bonusBSV, advanceBSV, manualDedBSV, netBSV, netUSD: netBSV / (state.exchangeRate || 1) };
+            const minDedUSD = state.deductLateAndEarlyMinutes ? (totalMin / expectedMin) * rateDayUSD : 0;
+            const autoDedUSD = absDedUSD + minDedUSD;
+            const bonusUSD = sumItems(rec.bonuses);
+            const advanceUSD = sumItems(rec.advances);
+            const manualDedUSD = sumItems(rec.deductions);
+            const netUSD = Math.max(0, baseUSD - autoDedUSD + bonusUSD - advanceUSD - manualDedUSD);
+            const toBSV = v => v * rate;
+            return {
+                rateDayUSD, rateDayBSV: toBSV(rateDayUSD),
+                baseUSD, baseBSV: toBSV(baseUSD),
+                autoDedUSD, autoDedBSV: toBSV(autoDedUSD),
+                bonusUSD, bonusBSV: toBSV(bonusUSD),
+                advanceUSD, advanceBSV: toBSV(advanceUSD),
+                manualDedUSD, manualDedBSV: toBSV(manualDedUSD),
+                netUSD, netBSV: toBSV(netUSD)
+            };
         }
 
         function formatBSV(v) { return 'Bs. ' + Number(v || 0).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
@@ -1296,9 +1354,9 @@
                     return `<tr class="${rec.paid ? 'bg-emerald-50/25' : 'hover:bg-slate-50'}">
                         <td class="py-3.5 px-4"><div class="font-bold text-slate-900">${emp.name}</div><span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${cls}">${role.name}</span></td>
                         <td class="py-3.5 px-3 text-center font-extrabold text-slate-800">${rec.daysWorked || 0} d</td>
-                        <td class="py-3.5 px-3 text-right text-xs font-bold text-slate-600">${formatBSV(emp.rateDayBSV)}</td>
+                        <td class="py-3.5 px-3 text-right"><div class="text-xs font-extrabold text-slate-800">${formatUSD(c.rateDayUSD)}</div><div class="text-[10px] text-slate-500">${formatBSV(c.rateDayBSV)}</div></td>
                         <td class="py-3.5 px-3 text-center text-xs font-bold"><span class="text-rose-600">${rec.absences || 0}f</span> • <span class="text-amber-700">${rec.tardeVeces || 0}t</span> • <span class="text-orange-700">${rec.tempranaVeces || 0}s</span></td>
-                        <td class="py-3.5 px-4 text-right bg-indigo-50/40"><div class="font-black text-indigo-900">${formatBSV(c.netBSV)}</div><div class="text-[10px] text-slate-500">Ref: ${formatUSD(c.netUSD)}</div></td>
+                        <td class="py-3.5 px-4 text-right bg-indigo-50/40"><div class="font-black text-indigo-900">${formatUSD(c.netUSD)}</div><div class="text-[10px] text-slate-500">${formatBSV(c.netBSV)}</div></td>
                         <td class="py-3.5 px-3 text-center"><button onclick="togglePaid('${emp.id}')" class="px-3 py-1 rounded-full text-xs font-bold ${rec.paid ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${rec.paid ? 'Pagado' : 'Debiendo'}</button></td>
                         <td class="py-3.5 px-3 text-center"><button onclick="openAdjustModal('${emp.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-100 text-xs font-bold">Ajustes</button></td>
                     </tr>`;
@@ -1315,7 +1373,7 @@
                             <button onclick="togglePaid('${emp.id}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold ${rec.paid ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${rec.paid ? 'Pagado' : 'Debiendo'}</button>
                         </div>
                         <div class="flex justify-between items-center pt-2 border-t border-slate-100">
-                            <div class="text-base font-black text-indigo-700">${formatBSV(c.netBSV)}</div>
+                            <div><div class="text-base font-black text-indigo-700">${formatUSD(c.netUSD)}</div><div class="text-[10px] text-slate-500">${formatBSV(c.netBSV)}</div></div>
                             <button onclick="openAdjustModal('${emp.id}')" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-bold">Ajustes</button>
                         </div>
                     </div>`;
@@ -1338,13 +1396,13 @@
                 if (rec.paid) { paid += c.netBSV; paidC++; } else { pending += c.netBSV; }
             });
             const rate = state.exchangeRate || 1;
-            document.getElementById('kpi-total-bsv').textContent = formatBSV(total);
-            document.getElementById('kpi-total-usd').textContent = `Ref: ${formatUSD(total / rate)}`;
-            document.getElementById('kpi-paid-bsv').textContent = formatBSV(paid);
-            document.getElementById('kpi-paid-usd').textContent = `Ref: ${formatUSD(paid / rate)}`;
+            document.getElementById('kpi-total-usd').textContent = formatUSD(total / rate);
+            document.getElementById('kpi-total-bsv').textContent = `Subtipo: ${formatBSV(total)}`;
+            document.getElementById('kpi-paid-usd').textContent = formatUSD(paid / rate);
+            document.getElementById('kpi-paid-bsv').textContent = `Subtipo: ${formatBSV(paid)}`;
             document.getElementById('kpi-paid-count').textContent = `${paidC} pers.`;
-            document.getElementById('kpi-pending-bsv').textContent = formatBSV(pending);
-            document.getElementById('kpi-pending-usd').textContent = `Ref: ${formatUSD(pending / rate)}`;
+            document.getElementById('kpi-pending-usd').textContent = formatUSD(pending / rate);
+            document.getElementById('kpi-pending-bsv').textContent = `Subtipo: ${formatBSV(pending)}`;
             document.getElementById('kpi-pending-count').textContent = `${state.employees.length - paidC} pers.`;
             document.getElementById('kpi-total-days').textContent = `${days} días`;
             document.getElementById('kpi-incidents-summary').textContent = `${faltas} faltas • ${tardes} tardes • ${temp} temp.`;
@@ -1373,7 +1431,8 @@
         }
 
         function calcLegalBonuses(emp) {
-            const rateDay = Number(emp.rateDayBSV) || Number(getRoleById(emp.roleId).rateDayBSV) || 0;
+            const rate = Number(state.exchangeRate) > 0 ? Number(state.exchangeRate) : 1;
+            const rateDay = getRateDayUSD(emp) * rate;
             const sen = getSeniority(emp.hireDate, state.bonosYear);
             const agDaysCfg = Math.min(120, Math.max(30, Number(state.aguinaldoDays) || 30));
             const aguinaldoDaysEff = Math.round((agDaysCfg * (sen.monthsThisYear / 12)) * 10) / 10;
@@ -1563,10 +1622,10 @@
             const rec = getRecord(emp.id);
             rec.bonuses = rec.bonuses || [];
             if (kind === 'vacacional') {
-                rec.bonuses.push({ id: 'vac-' + Date.now(), amount: Math.round(b.vacacionalBSV * 100) / 100, note: `Bono Vacacional ${state.bonosYear} (${b.vacDays}d)` });
+                rec.bonuses.push({ id: 'vac-' + Date.now(), amount: Math.round((b.vacacionalBSV / (Number(state.exchangeRate) || 1)) * 100) / 100, note: `Bono Vacacional ${state.bonosYear} (${b.vacDays}d)` });
                 showToast(`Bono vacacional agregado a ${emp.name}`);
             } else {
-                rec.bonuses.push({ id: 'ag-' + Date.now(), amount: Math.round(b.aguinaldoBSV * 100) / 100, note: `Aguinaldo ${state.bonosYear} (${b.aguinaldoDaysEff}d)` });
+                rec.bonuses.push({ id: 'ag-' + Date.now(), amount: Math.round((b.aguinaldoBSV / (Number(state.exchangeRate) || 1)) * 100) / 100, note: `Aguinaldo ${state.bonosYear} (${b.aguinaldoDaysEff}d)` });
                 showToast(`Aguinaldo agregado a ${emp.name}`);
             }
             saveState();
@@ -1620,18 +1679,18 @@
             const role = getRoleById(emp.roleId);
             const c = calcPayroll(emp);
             document.getElementById('adj-emp-name').textContent = emp.name;
-            document.getElementById('adj-emp-meta').textContent = `${role.name} • Tarifa: ${formatBSV(emp.rateDayBSV)}/día`;
+            document.getElementById('adj-emp-meta').textContent = `${role.name} • Tarifa: ${formatUSD(c.rateDayUSD)}/día (${formatBSV(c.rateDayBSV)})`;
             document.getElementById('adj-days-input').value = rec.daysWorked || 0;
             document.getElementById('adj-abs-input').value = rec.absences || 0;
             document.getElementById('adj-late-days-input').value = rec.tardeVeces || 0;
             document.getElementById('adj-early-days-input').value = rec.tempranaVeces || 0;
-            document.getElementById('adj-sum-base').textContent = formatBSV(c.baseBSV);
-            document.getElementById('adj-sum-auto-ded').textContent = '-' + formatBSV(c.autoDedBSV);
-            document.getElementById('adj-sum-bonus').textContent = '+' + formatBSV(c.bonusBSV);
-            document.getElementById('adj-sum-advance').textContent = '-' + formatBSV(c.advanceBSV);
-            document.getElementById('adj-sum-deduction').textContent = '-' + formatBSV(c.manualDedBSV);
-            document.getElementById('adj-sum-net-bsv').textContent = formatBSV(c.netBSV);
-            document.getElementById('adj-sum-net-usd').textContent = `Ref: ${formatUSD(c.netUSD)}`;
+            document.getElementById('adj-sum-base').textContent = `${formatUSD(c.baseUSD)} (${formatBSV(c.baseBSV)})`;
+            document.getElementById('adj-sum-auto-ded').textContent = `-${formatUSD(c.autoDedUSD)} (${formatBSV(c.autoDedBSV)})`;
+            document.getElementById('adj-sum-bonus').textContent = `+${formatUSD(c.bonusUSD)} (${formatBSV(c.bonusBSV)})`;
+            document.getElementById('adj-sum-advance').textContent = `-${formatUSD(c.advanceUSD)} (${formatBSV(c.advanceBSV)})`;
+            document.getElementById('adj-sum-deduction').textContent = `-${formatUSD(c.manualDedUSD)} (${formatBSV(c.manualDedBSV)})`;
+            document.getElementById('adj-sum-net-bsv').textContent = formatUSD(c.netUSD);
+            document.getElementById('adj-sum-net-usd').textContent = `Subtipo: ${formatBSV(c.netBSV)}`;
             renderAdjustmentLists(rec);
         }
         function updateAdjQuickField(field, val) {
@@ -1659,7 +1718,7 @@
             if (!grid) return;
             grid.innerHTML = state.roles.map(r => `<div class="border rounded-2xl p-3.5 bg-white flex justify-between items-center">
                 <div><span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${COLOR_STYLES[r.color] || COLOR_STYLES.indigo}">${r.name}</span>
-                <div class="text-xs font-bold mt-1.5">${formatBSV(r.rateDayBSV)} / día</div></div>
+                <div class="text-xs font-extrabold mt-1.5">${formatUSD(r.rateDayUSD ?? (r.rateDayBSV / (state.exchangeRate || 1)))} / día</div><div class="text-[10px] text-slate-500">${formatBSV((r.rateDayUSD ?? (r.rateDayBSV / (state.exchangeRate || 1))) * (state.exchangeRate || 1))}</div></div>
                 <button onclick="editRole('${r.id}')" class="text-xs font-bold text-indigo-600">Editar</button>
             </div>`).join('');
         }
@@ -1667,17 +1726,19 @@
             e.preventDefault();
             const id = document.getElementById('role-edit-id').value;
             const name = document.getElementById('role-name-input').value.trim();
-            const rateDayBSV = Math.max(0, parseFloat(document.getElementById('role-rate-input').value) || 0);
+            const rate = Number(state.exchangeRate) > 0 ? Number(state.exchangeRate) : 1;
+            const rateDayUSD = Math.max(0, parseFloat(document.getElementById('role-rate-input').value) || 0);
+            const rateDayBSV = Math.round(rateDayUSD * rate * 100) / 100;
             const color = document.getElementById('role-color-input').value;
-            if (id) { const r = state.roles.find(x => x.id === id); if (r) { r.name = name; r.rateDayBSV = rateDayBSV; r.color = color; } }
-            else state.roles.push({ id: 'r-' + Date.now(), name, rateDayBSV, color });
+            if (id) { const r = state.roles.find(x => x.id === id); if (r) { r.name = name; r.rateDayUSD = rateDayUSD; r.rateDayBSV = rateDayBSV; r.color = color; } }
+            else state.roles.push({ id: 'r-' + Date.now(), name, rateDayUSD, rateDayBSV, color });
             resetRoleForm(); saveState(); renderRolesConfig(); renderPayroll(); showToast('Rol guardado');
         }
         function editRole(id) {
             const r = state.roles.find(x => x.id === id); if (!r) return;
             document.getElementById('role-edit-id').value = r.id;
             document.getElementById('role-name-input').value = r.name;
-            document.getElementById('role-rate-input').value = r.rateDayBSV;
+            document.getElementById('role-rate-input').value = r.rateDayUSD ?? (r.rateDayBSV / (state.exchangeRate || 1));
             document.getElementById('role-color-input').value = r.color;
             document.getElementById('role-submit-btn').textContent = 'Guardar';
             document.getElementById('role-cancel-btn').classList.remove('hidden');
@@ -1700,20 +1761,20 @@
                 document.getElementById('emp-huellero-id').value = emp.huelleroId || '';
                 document.getElementById('emp-hire-date').value = emp.hireDate || '2025-09-15';
                 document.getElementById('emp-role').value = emp.roleId;
-                document.getElementById('emp-rate-val').value = emp.rateDayBSV;
+                document.getElementById('emp-rate-val').value = getRateDayUSD(emp);
                 document.getElementById('emp-expected-hours').value = emp.expectedHours || 8;
             } else {
                 document.getElementById('emp-id').value = '';
                 document.getElementById('emp-name').value = '';
                 document.getElementById('emp-huellero-id').value = '';
                 document.getElementById('emp-hire-date').value = new Date().toISOString().slice(0, 10);
-                document.getElementById('emp-rate-val').value = state.roles[0]?.rateDayBSV || 1500;
+                document.getElementById('emp-rate-val').value = state.roles[0]?.rateDayUSD || 25;
                 document.getElementById('emp-expected-hours').value = 8;
             }
             document.getElementById('employee-modal').classList.replace('hidden', 'flex');
         }
         function closeEmployeeModal() { document.getElementById('employee-modal').classList.replace('flex', 'hidden'); }
-        function autoFillRateByRole() { if (document.getElementById('emp-id').value) return; document.getElementById('emp-rate-val').value = getRoleById(document.getElementById('emp-role').value).rateDayBSV || 0; }
+        function autoFillRateByRole() { if (document.getElementById('emp-id').value) return; const r = getRoleById(document.getElementById('emp-role').value); document.getElementById('emp-rate-val').value = r.rateDayUSD ?? ((r.rateDayBSV || 0) / (state.exchangeRate || 1)); }
         function saveEmployeeForm(e) {
             e.preventDefault();
             const id = document.getElementById('emp-id').value;
@@ -1722,7 +1783,8 @@
                 huelleroId: document.getElementById('emp-huellero-id').value.trim(),
                 hireDate: document.getElementById('emp-hire-date').value || '2025-09-15',
                 roleId: document.getElementById('emp-role').value,
-                rateDayBSV: Math.max(0, parseFloat(document.getElementById('emp-rate-val').value) || 0),
+                rateDayUSD: Math.max(0, parseFloat(document.getElementById('emp-rate-val').value) || 0),
+                rateDayBSV: Math.round(Math.max(0, parseFloat(document.getElementById('emp-rate-val').value) || 0) * (Number(state.exchangeRate) || 1) * 100) / 100,
                 expectedHours: Math.max(1, parseFloat(document.getElementById('emp-expected-hours').value) || 8)
             };
             if (id) { const i = state.employees.findIndex(x => x.id === id); if (i !== -1) state.employees[i] = { ...state.employees[i], ...data }; }
@@ -2122,7 +2184,8 @@
             document.getElementById('liq-interest-pct').value = 3;
             document.getElementById('liq-vac-days').value = vacDays;
             document.getElementById('liq-util-days').value = utilDays;
-            document.getElementById('liq-deduction-bsv').value = advSum.toFixed(2);
+            const rateAdv = Number(state.exchangeRate) || 1;
+            document.getElementById('liq-deduction-bsv').value = (advSum).toFixed(2);
             renderLiquidacion();
             if (showMsg) showToast('Valores sugeridos recalculados');
         }
@@ -2130,7 +2193,9 @@
             const sel = document.getElementById('liq-emp-select');
             const emp = state.employees.find(e => e.id === sel?.value) || state.employees[0];
             if (!emp) return null;
-            const rateDay = Number(emp.rateDayBSV) || Number(getRoleById(emp.roleId).rateDayBSV) || 0;
+            const rate = Number(state.exchangeRate) > 0 ? Number(state.exchangeRate) : 1;
+            const rateDayUSD = getRateDayUSD(emp);
+            const rateDay = rateDayUSD * rate;
             const hireStr = document.getElementById('liq-hire-date')?.value || emp.hireDate || '';
             const exitStr = document.getElementById('liq-exit-date')?.value || new Date().toISOString().slice(0, 10);
             const reason = document.getElementById('liq-reason')?.value || 'renuncia';
@@ -2141,20 +2206,29 @@
             const interestPct = Math.max(0, parseFloat(document.getElementById('liq-interest-pct')?.value) || 0);
             const vacDays = Math.max(0, parseFloat(document.getElementById('liq-vac-days')?.value) || 0);
             const utilDays = Math.max(0, parseFloat(document.getElementById('liq-util-days')?.value) || 0);
-            const dedBSV = Math.max(0, parseFloat(document.getElementById('liq-deduction-bsv')?.value) || 0);
+            const dedUSD = Math.max(0, parseFloat(document.getElementById('liq-deduction-bsv')?.value) || 0);
+            const dedBSV = dedUSD * rate;
 
             const b = calcLegalBonuses(emp);
             const integralDay = b.integralDayBSV || rateDay;
-            const pendingBSV = pendingDays * rateDay;
+            const pendingUSD = pendingDays * rateDayUSD;
+            const pendingBSV = pendingUSD * rate;
             const prestBSV = prestDays * integralDay;
             const interestBSV = prestBSV * (interestPct / 100);
-            const vacBSV = vacDays * rateDay;
-            const utilBSV = utilDays * rateDay;
+            const vacUSD = vacDays * rateDayUSD;
+            const vacBSV = vacUSD * rate;
+            const utilUSD = utilDays * rateDayUSD;
+            const utilBSV = utilUSD * rate;
             const subtotalBeforeIndem = pendingBSV + prestBSV + interestBSV + vacBSV + utilBSV;
             const indemnityBSV = reason === 'despido_injustificado' ? prestBSV : 0;
             const totalBSV = Math.max(0, subtotalBeforeIndem + indemnityBSV - dedBSV);
-            const rate = Number(state.exchangeRate) || 1;
-            return { emp, rateDay, tenure, reason, pendingBSV, prestBSV, interestBSV, vacBSV, utilBSV, indemnityBSV, dedBSV, totalBSV, totalUSD: totalBSV / rate };
+            const totalUSD = totalBSV / rate;
+            return {
+                emp, rateDayUSD, rateDay, tenure, reason,
+                pendingUSD, pendingBSV, prestBSV, interestBSV,
+                vacUSD, vacBSV, utilUSD, utilBSV,
+                indemnityBSV, dedUSD, dedBSV, totalBSV, totalUSD
+            };
         }
         function renderLiquidacion() {
             populateLiqSelect();
@@ -2172,24 +2246,25 @@
             document.getElementById('liq-rec-rate').textContent = Number(state.exchangeRate || 1).toFixed(2);
             document.getElementById('liq-rec-days-info').textContent = `Tarifa: ${formatBSV(d.rateDay)}/d`;
 
-            document.getElementById('liq-line-pending').textContent = formatBSV(d.pendingBSV);
-            document.getElementById('liq-line-prest').textContent = formatBSV(d.prestBSV);
-            document.getElementById('liq-line-interest').textContent = formatBSV(d.interestBSV);
-            document.getElementById('liq-line-vac').textContent = formatBSV(d.vacBSV);
-            document.getElementById('liq-line-util').textContent = formatBSV(d.utilBSV);
+            const rate = Number(state.exchangeRate) || 1;
+            document.getElementById('liq-line-pending').textContent = `${formatUSD(d.pendingUSD)} (${formatBSV(d.pendingBSV)})`;
+            document.getElementById('liq-line-prest').textContent = `${formatUSD(d.prestBSV / rate)} (${formatBSV(d.prestBSV)})`;
+            document.getElementById('liq-line-interest').textContent = `${formatUSD(d.interestBSV / rate)} (${formatBSV(d.interestBSV)})`;
+            document.getElementById('liq-line-vac').textContent = `${formatUSD(d.vacUSD)} (${formatBSV(d.vacBSV)})`;
+            document.getElementById('liq-line-util').textContent = `${formatUSD(d.utilUSD)} (${formatBSV(d.utilBSV)})`;
             document.getElementById('liq-row-indemnity').classList.toggle('hidden', d.indemnityBSV <= 0);
-            document.getElementById('liq-line-indem').textContent = formatBSV(d.indemnityBSV);
-            document.getElementById('liq-line-ded').textContent = '-' + formatBSV(d.dedBSV);
+            document.getElementById('liq-line-indem').textContent = `${formatUSD(d.indemnityBSV / rate)} (${formatBSV(d.indemnityBSV)})`;
+            document.getElementById('liq-line-ded').textContent = `-${formatUSD(d.dedUSD)} (${formatBSV(d.dedBSV)})`;
 
-            document.getElementById('liq-total-bsv').textContent = formatBSV(d.totalBSV);
-            document.getElementById('liq-total-usd').textContent = `Ref: ${formatUSD(d.totalUSD)}`;
+            document.getElementById('liq-total-bsv').textContent = formatUSD(d.totalUSD);
+            document.getElementById('liq-total-usd').textContent = `Subtipo: ${formatBSV(d.totalBSV)}`;
         }
         function sendLiquidacionToPayroll() {
             const d = calcLiquidacionData();
             if (!d || d.totalBSV <= 0) { showToast('Calcula un monto mayor a 0', 'warning'); return; }
             const rec = getRecord(d.emp.id);
             rec.bonuses = rec.bonuses || [];
-            rec.bonuses.push({ id: 'liq-' + Date.now(), amount: Math.round(d.totalBSV * 100) / 100, note: 'Liquidación / Finiquito LOTTT' });
+            rec.bonuses.push({ id: 'liq-' + Date.now(), amount: Math.round(d.totalUSD * 100) / 100, note: 'Liquidación / Finiquito LOTTT (USD)' });
             saveState(); renderPayroll(); showToast(`Liquidación registrada para ${d.emp.name}`);
         }
         function printLiquidacionReceipt() {
